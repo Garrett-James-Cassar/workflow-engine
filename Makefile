@@ -1,4 +1,4 @@
-.PHONY: seed-bulk nfr nfr-load nfr-startup nfr-memory deploy-clean  live-gate release deploy rollback security security-secrets security-deps security-sast security-report lock backup restore restore-drill seed reseed openapi api-breaking web-static web-browser fast fast-be fast-web push-gate gradle-check up down stop dev demo restart test ci check-placement diagrams hooks web web-demo web-install web-gen-check web-typecheck web-lint web-test web-build web-demo-build web-cy web-smoke web-demo-check web-live-check web-ci share share-studio share-studio-local cy-live
+.PHONY: test-approval seed-bulk nfr nfr-load nfr-startup nfr-memory deploy-clean  live-gate release deploy rollback security security-secrets security-deps security-sast security-report lock backup restore restore-drill seed reseed openapi api-breaking web-static web-browser fast fast-be fast-web push-gate gradle-check up down stop dev demo restart test ci check-placement diagrams hooks web web-demo web-install web-gen-check web-typecheck web-lint web-test web-build web-demo-build web-cy web-smoke web-demo-check web-live-check web-ci share share-studio share-studio-local cy-live
 
 PORT ?= 47831
 export PORT
@@ -58,8 +58,11 @@ TAG ?= $(shell git rev-parse --short HEAD)
 release: ## build workflow-engine-api and -web tagged with the short commit hash; push to $$REGISTRY when set; keep the newest 2 local tags
 	@TAG=$(TAG) scripts/release.sh
 
-deploy: ## make deploy ENV=<env> [TAG=<tag>]: deploy/$(DEPLOY_TARGET)/deploy.sh; polls /ready for 60 s, rolls back to the previous tag on failure
+deploy: ## make deploy ENV=<env> [TAG=<tag>] [APPROVER=<name>]: deploy/$(DEPLOY_TARGET)/deploy.sh; ENV=prod needs APPROVER (soc2.1) and writes releases/<tag>.json; polls /ready for 60 s, rolls back on failure
 	@deploy/$(DEPLOY_TARGET)/deploy.sh $(ENV) $(TAG)
+
+test-approval: ## soc2.1: proves deploy.sh refuses ENV=prod without APPROVER and writes the release record
+	@scripts/test-approval.sh
 
 rollback: ## make rollback ENV=<env> TAG=<tag>: redeploy an earlier tag (migrations follow the forward-fix rule, RUNBOOK.md)
 	@ROLLBACK=1 deploy/$(DEPLOY_TARGET)/deploy.sh $(ENV) $(TAG)
@@ -90,7 +93,7 @@ check-placement: ## arch.8: every class sits in a role package (ArchUnit everyCl
 	./gradlew :engine:app:test --tests 'dev.workflow.app.architecture.ArchitectureTest'
 
 # ---- gate tiers (fleet FEEDBACK.md): fast <= 30 s warm, push-gate <= 2 min, ci <= 5 min ----
-fast-be:
+fast-be: test-approval
 	./gradlew --quiet :engine:app:test :engine:core:test detektEdge detektCore
 
 fast-web:

@@ -8,6 +8,8 @@ ENV_NAME="${1:?usage: deploy.sh <env> <tag>}"
 TAG="${2:?usage: deploy.sh <env> <tag>}"
 : "${DEPLOY_HOST:?DEPLOY_HOST (user@host) is required for the compose-ssh target}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
+. "$HERE/../approval.sh"
+require_approval "$ENV_NAME"
 export DOCKER_HOST="ssh://$DEPLOY_HOST" TAG REGISTRY="${REGISTRY:-}" ENV_FILE="${ENV_FILE:-.env.$ENV_NAME}"
 PORT="${DEPLOY_PORT:-47831}"
 HOST="${DEPLOY_HOST#*@}"
@@ -21,7 +23,7 @@ docker compose -p "$PROJECT" -f "$HERE/compose.yml" up -d
 
 i=0
 while [ "$i" -lt 30 ]; do
-  if curl -fsS "http://$HOST:$PORT/ready" >/dev/null 2>&1; then echo "deploy: /ready is 200 for $TAG on $HOST"; exit 0; fi
+  if curl -fsS "http://$HOST:$PORT/ready" >/dev/null 2>&1; then echo "deploy: /ready is 200 for $TAG on $HOST"; [ "${ROLLBACK:-}" = "1" ] || record_release "$ENV_NAME" "$TAG"; exit 0; fi
   i=$((i + 1)); sleep 2
 done
 echo "deploy: /ready did not answer within 60 s for $TAG" >&2

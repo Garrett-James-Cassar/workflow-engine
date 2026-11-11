@@ -26,6 +26,10 @@ Steps and checks behind it:
    3. Target: the same call to `<target>/api/v1/import` applies it, all or nothing.
    `${VAR}` placeholders in the bundle are resolved from the target's environment; never put a secret in the file.
 
+### Production approval (soc2.1)
+
+`make deploy ENV=prod` refuses to start unless `APPROVER=<name of a person>` is set (a bot name is refused too), so a named human approves every prod release. After `/ready` answers it writes `releases/<tag>.json` with the approver, the UTC time, the commit, the CI run id (`GITHUB_RUN_ID`, `local` by hand) and the sha256 of `reports/security/`. `make evidence` collects these records. CI on main deploys to `staging` only; prod is always a person running `make release deploy ENV=prod APPROVER=<name>`. `make test-approval` (part of `make fast`) proves the refusal.
+
 ## Rollback
 
 1. Pick the previous tag: `docker images workflow-engine-api` (local) or `git log --oneline`.

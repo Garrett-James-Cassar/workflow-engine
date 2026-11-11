@@ -5,6 +5,9 @@
 set -eu
 ENV_NAME="${1:?usage: deploy.sh <env> <tag>}"
 TAG="${2:?usage: deploy.sh <env> <tag>}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+. "$HERE/../approval.sh"
+require_approval "$ENV_NAME"
 IMAGE="${REGISTRY:+$REGISTRY/}workflow-engine-api"
 NAME="workflow-engine-$ENV_NAME"
 PORT="${DEPLOY_PORT:-47831}"
@@ -30,6 +33,7 @@ i=0
 while [ "$i" -lt 30 ]; do
   if curl -fsS "http://127.0.0.1:$PORT/ready" >/dev/null 2>&1; then
     echo "deploy: /ready is 200 for $TAG"
+    [ "${ROLLBACK:-}" = "1" ] || record_release "$ENV_NAME" "$TAG"
     exit 0
   fi
   i=$((i + 1)); sleep 2

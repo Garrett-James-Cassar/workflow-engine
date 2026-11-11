@@ -24,9 +24,10 @@ jobs:
       - run: make web-install
       - run: make ci
         if: github.event_name != 'schedule'
-      - name: deploy to prod (skipped until DEPLOY_HOST is set)
+      # soc2.1: CI on main deploys to staging only. A prod deploy is `make release deploy ENV=prod APPROVER=<name>` by a person.
+      - name: deploy to staging (skipped until DEPLOY_HOST is set)
         run: |
-          if [ -z "$DEPLOY_HOST" ]; then echo "DEPLOY_HOST is not set: skipping the prod deploy"; else make release deploy ENV=prod; fi
+          if [ -z "$DEPLOY_HOST" ]; then echo "DEPLOY_HOST is not set: skipping the staging deploy"; else make release deploy ENV=staging; fi
         if: github.event_name == 'push' && github.ref_name == 'main'
       - run: make security-report ZAP=1
         if: github.event_name == 'schedule'
