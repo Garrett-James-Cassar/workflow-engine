@@ -1,4 +1,4 @@
-.PHONY: test-approval seed-bulk nfr nfr-load nfr-startup nfr-memory deploy-clean  live-gate release deploy rollback security security-secrets security-deps security-sast security-report lock backup restore restore-drill seed reseed openapi api-breaking web-static web-browser fast fast-be fast-web push-gate gradle-check up down stop dev demo restart test ci check-placement diagrams hooks web web-demo web-install web-gen-check web-typecheck web-lint web-test web-build web-demo-build web-cy web-smoke web-demo-check web-live-check web-ci share share-studio share-studio-local cy-live
+.PHONY: evidence test-approval seed-bulk nfr nfr-load nfr-startup nfr-memory deploy-clean  live-gate release deploy rollback security security-secrets security-deps security-sast security-report lock backup restore restore-drill seed reseed openapi api-breaking web-static web-browser fast fast-be fast-web push-gate gradle-check up down stop dev demo restart test ci check-placement diagrams hooks web web-demo web-install web-gen-check web-typecheck web-lint web-test web-build web-demo-build web-cy web-smoke web-demo-check web-live-check web-ci share share-studio share-studio-local cy-live
 
 PORT ?= 47831
 export PORT
@@ -124,6 +124,9 @@ security-report: security ## security + trivy + the ZAP baseline only when ZAP=1
 	@python3 scripts/security.py trivy
 	@if [ "$(ZAP)" = "1" ]; then python3 scripts/security.py zap; else echo "zap baseline: skipped (set ZAP=1; runs in the weekly CI)"; fi
 	@python3 scripts/security.py summary
+
+evidence: ## soc2.2: package CI summary, security report, NFR report, restore drill and release records into reports/evidence/<date>-<sha>/ with a sha256 manifest (EVIDENCE_DIR overrides)
+	@scripts/evidence.sh
 
 lock: ## refresh the Gradle lockfiles osv-scanner reads
 	./gradlew :engine:core:dependencies :engine:app:dependencies --write-locks

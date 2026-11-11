@@ -30,6 +30,10 @@ Steps and checks behind it:
 
 `make deploy ENV=prod` refuses to start unless `APPROVER=<name of a person>` is set (a bot name is refused too), so a named human approves every prod release. After `/ready` answers it writes `releases/<tag>.json` with the approver, the UTC time, the commit, the CI run id (`GITHUB_RUN_ID`, `local` by hand) and the sha256 of `reports/security/`. `make evidence` collects these records. CI on main deploys to `staging` only; prod is always a person running `make release deploy ENV=prod APPROVER=<name>`. `make test-approval` (part of `make fast`) proves the refusal.
 
+### Evidence (soc2.2)
+
+`make evidence` writes `reports/evidence/<UTC date>-<short sha>/`: `ci-summary.json`, `security/` (the scanner output), `workflow-engine.nfr.json` and `restore.json` when `make nfr` / `make restore-drill` have run, the prod release records, and `MANIFEST.sha256` over all of it. CI runs it after `make ci` and uploads the folder as an artifact kept 400 days; on another provider, set `EVIDENCE_DIR` to a store with at least 400 days of retention. The folder is gitignored (`reports/`): evidence is never committed.
+
 ## Rollback
 
 1. Pick the previous tag: `docker images workflow-engine-api` (local) or `git log --oneline`.

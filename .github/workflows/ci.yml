@@ -31,3 +31,12 @@ jobs:
         if: github.event_name == 'push' && github.ref_name == 'main'
       - run: make security-report ZAP=1
         if: github.event_name == 'schedule'
+      # soc2.2: the evidence bundle for this commit, kept 400 days (Type 2 needs records across the observation window).
+      - run: make evidence
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-${{ github.sha }}
+          path: reports/evidence
+          retention-days: 400
