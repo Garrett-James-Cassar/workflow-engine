@@ -19,16 +19,16 @@ Kotlin 25/Spring Boot 4.1 + Gradle; React studio in `apps/web` (pnpm). Routes: `
 ## Where things live (`engine/app/src/main/kotlin/dev/workflow/app` = `app/`)
 | route / screen / concept | files |
 |---|---|
-| `/health`, `/ready` (DB probe), `/definitions*` (list, graph, export) | `app/api/DefinitionController.kt` · `runtime/ReadinessService.kt`, `persistence/JdbcDatabaseProbe.kt` · `mappers/Views.kt` (`DefinitionMapper`, `ExportMapper`) · `runtime/Queries.kt` (`DefinitionService`) · `adapters/WorkflowRegistry.kt` |
-| `/definitions/{n}/instances`, `/instances*`, retry, restart | `api/InstanceController.kt` · `runtime/InstanceService.kt`, `Transitions.kt` · `persistence/InstanceRepository.kt` · DTOs `api/dtos/Dtos.kt` |
-| `/tasks*` (list, complete, reassign) | `api/TaskController.kt` · `runtime/TaskService.kt`, `FormValidation.kt` · `persistence/TaskRepository.kt` · `security/TaskAuthorizer.kt` |
-| `/events/{name}`, `/timeouts/…` | `api/EventController.kt` · `InstanceService.deliverEvent/fireTimeout` · `runtime/TimeoutPoller.kt` · `persistence/WaitRepository.kt` |
-| `/me`, `/rbac/people`, permissions | `api/AccessController.kt` · `runtime/Queries.kt` (`AccessService`) · `security/Identity.kt` (`Authorizer`), `Permissions.kt` · `adapters/LocalRbac.kt`, `clients/HttpRbac.kt` |
-| `/`, `/demo/*` | `api/DefinitionController.kt` (`/` redirects to `/docs`) · `api/DemoController.kt` (reset), `DemoProviders.kt` (fake third parties) · `runtime/DemoGate.kt` · `samples/` |
-| errors, validation, 413/415, rate limit | `api/ErrorHandler.kt` · `config/web/ValidationProblems.kt`, `BodyGuardFilter.kt`, `RateLimitInterceptor.kt`, `ResponseValidation.kt`, `CorsFilter.kt` · `config/SecurityHeadersFilter.kt` |
-| `/api/v1` prefix, deprecated aliases | `config/ApiVersionConfig.kt`, `config/web/DeprecatedAliasFilter.kt` |
-| identity, labels, access log | `config/web/IdentityInterceptor.kt`, `EndpointLabelInterceptor.kt`, `AccessLogFilter.kt` · `telemetry/` |
-| export/import (portable), bundle `/export` `/import` | [docs/RESOURCES.md](docs/RESOURCES.md) (class of each resource; `PortableFitnessTest` reads it) · `app/portable/` (`Codec.kt`, `WorkflowCodec.kt`, `ImportPlanner.kt`, `ConfigPortability.kt`, `RecordExports.kt`) · `api/PortableController.kt`, `api/RecordsController.kt` + `…/export` routes in the resource controllers |
+| `/health`, `/ready` (DB probe), `/definitions*` (list, graph, export) | `controllers/DefinitionController.kt` · `services/ReadinessService.kt`, `adapters/persistence/JdbcDatabaseProbe.kt` · `controllers/mappers/Views.kt` (`DefinitionMapper`, `ExportMapper`) · `services/Queries.kt` (`DefinitionService`) · `adapters/WorkflowRegistry.kt` |
+| `/definitions/{n}/instances`, `/instances*`, retry, restart | `controllers/InstanceController.kt` · `services/InstanceService.kt`, `Transitions.kt` · `adapters/persistence/InstanceRepository.kt` · DTOs `controllers/dtos/Dtos.kt` |
+| `/tasks*` (list, complete, reassign) | `controllers/TaskController.kt` · `services/TaskService.kt`, `FormValidation.kt` · `adapters/persistence/TaskRepository.kt` · `services/security/TaskAuthorizer.kt` |
+| `/events/{name}`, `/timeouts/…` | `controllers/EventController.kt` · `InstanceService.deliverEvent/fireTimeout` · `services/TimeoutPoller.kt` · `adapters/persistence/WaitRepository.kt` |
+| `/me`, `/rbac/people`, permissions | `controllers/AccessController.kt` · `services/Queries.kt` (`AccessService`) · `services/security/Identity.kt` (`Authorizer`), `Permissions.kt` · `adapters/LocalRbac.kt`, `adapters/clients/HttpRbac.kt` |
+| `/`, `/demo/*` | `controllers/DefinitionController.kt` (`/` redirects to `/docs`) · `controllers/DemoController.kt` (reset), `DemoProviders.kt` (fake third parties) · `services/DemoGate.kt` · `domain/samples/` |
+| errors, validation, 413/415, rate limit | `controllers/ErrorHandler.kt` · `utils/config/web/ValidationProblems.kt`, `BodyGuardFilter.kt`, `RateLimitInterceptor.kt`, `ResponseValidation.kt`, `CorsFilter.kt` · `utils/config/SecurityHeadersFilter.kt` |
+| `/api/v1` prefix, deprecated aliases | `utils/config/ApiVersionConfig.kt`, `utils/config/web/DeprecatedAliasFilter.kt` |
+| identity, labels, access log | `utils/config/web/IdentityInterceptor.kt`, `EndpointLabelInterceptor.kt`, `AccessLogFilter.kt` · `utils/telemetry/` |
+| export/import (portable), bundle `/export` `/import` | [docs/RESOURCES.md](docs/RESOURCES.md) (class of each resource; `PortableFitnessTest` reads it) · `services/portable/` (`Codec.kt`, `WorkflowCodec.kt`, `ImportPlanner.kt`, `ConfigPortability.kt`, `RecordExports.kt`) · `controllers/PortableController.kt`, `controllers/RecordsController.kt` + `…/export` routes in the resource controllers |
 | DSL, validation, graph, Mermaid, `Engine` | `engine/core/src/main/kotlin/dev/workflow/core/` (`Dsl.kt`, `StepBuilders.kt`, `DefinitionValidator.kt`, `Engine.kt`) |
 | sample workflows | `app/workflow/*.kt` · handlers `app/samples/` · diagrams `docs/workflows/` |
 | studio Demo | chapters `apps/web/src/demo/chapters.ts`, specs `apps/web/cypress/e2e/{smoke,features}`, gate `make web-demo-check`, share `make share` |

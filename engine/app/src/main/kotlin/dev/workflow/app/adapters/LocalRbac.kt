@@ -6,7 +6,7 @@ import dev.workflow.app.domain.PersonInfo
 import dev.workflow.app.domain.RbacDecision
 import dev.workflow.app.domain.RoleGrant
 import dev.workflow.app.domain.scopeCovers
-import dev.workflow.app.ports.RbacPort
+import dev.workflow.app.domain.ports.RbacPort
 
 /**
  * The same model as rbac, evaluated over the app's persona file. Used when `RBAC_URL` is unset, so the

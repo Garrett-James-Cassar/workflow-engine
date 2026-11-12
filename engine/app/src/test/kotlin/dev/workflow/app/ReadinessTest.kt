@@ -1,8 +1,8 @@
 package dev.workflow.app
 
-import dev.workflow.app.api.ReadinessController
-import dev.workflow.app.ports.DatabaseProbe
-import dev.workflow.app.runtime.ReadinessService
+import dev.workflow.app.controllers.ReadinessController
+import dev.workflow.app.domain.ports.DatabaseProbe
+import dev.workflow.app.services.ReadinessService
 import org.junit.jupiter.api.Test
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.content

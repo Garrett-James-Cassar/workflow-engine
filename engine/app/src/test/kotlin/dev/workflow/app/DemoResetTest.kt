@@ -1,6 +1,6 @@
 package dev.workflow.app
 
-import dev.workflow.app.samples.DemoBookingSystem
+import dev.workflow.app.domain.samples.DemoBookingSystem
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue

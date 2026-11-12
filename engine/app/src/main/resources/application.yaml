@@ -33,7 +33,7 @@ logging:
         version: ${APP_VERSION:dev}
         environment: ${APP_ENV:dev}
     json:
-      customizer: dev.workflow.app.config.EventDatasetCustomizer
+      customizer: dev.workflow.app.utils.config.EventDatasetCustomizer
       exclude:
         - traceId
         - spanId

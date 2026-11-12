@@ -39,7 +39,7 @@ A workflow's own version is `workflowVersion` and is part of the key, because a 
 
 ## References
 
-References are by key and never by internal id. A workflow step that runs code names its handler by class name (`"handler": "dev.workflow.app.samples.BookTrade"`). The importing app must have that class: if not, the preview shows `missing-ref` (with the pointer to the step) and the import is refused with a 400, writing nothing.
+References are by key and never by internal id. A workflow step that runs code names its handler by class name (`"handler": "dev.workflow.app.domain.samples.BookTrade"`). The importing app must have that class: if not, the preview shows `missing-ref` (with the pointer to the step) and the import is refused with a 400, writing nothing.
 
 Roles named by a user task (`assignee.role`) are resolved by RBAC when the task is created, not at import, because the directory may be remote.
 

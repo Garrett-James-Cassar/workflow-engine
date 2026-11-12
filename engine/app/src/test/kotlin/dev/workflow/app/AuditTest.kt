@@ -1,8 +1,8 @@
 package dev.workflow.app
 
 import dev.workflow.app.domain.AuditOutcome
-import dev.workflow.app.ports.PortableStore
-import dev.workflow.app.runtime.Audit
+import dev.workflow.app.domain.ports.PortableStore
+import dev.workflow.app.services.Audit
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.transaction.support.TransactionTemplate

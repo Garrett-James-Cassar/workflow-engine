@@ -1,7 +1,7 @@
 package dev.workflow.app
 
 import dev.workflow.app.domain.NewWait
-import dev.workflow.app.persistence.Store
+import dev.workflow.app.adapters.persistence.Store
 import dev.workflow.core.Assignment
 import dev.workflow.core.InstanceState
 import dev.workflow.core.InstanceStatus

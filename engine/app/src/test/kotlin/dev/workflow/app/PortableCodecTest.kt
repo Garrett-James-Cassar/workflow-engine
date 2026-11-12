@@ -1,12 +1,12 @@
 package dev.workflow.app
 
 import dev.workflow.app.domain.Doc
-import dev.workflow.app.portable.DocException
-import dev.workflow.app.portable.WorkflowCodec
-import dev.workflow.app.workflow.ClauseChangeApproval
-import dev.workflow.app.workflow.ConfirmationApproval
-import dev.workflow.app.workflow.CounterpartyOnboarding
-import dev.workflow.app.workflow.TradeBooking
+import dev.workflow.app.services.portable.DocException
+import dev.workflow.app.services.portable.WorkflowCodec
+import dev.workflow.app.domain.workflow.ClauseChangeApproval
+import dev.workflow.app.domain.workflow.ConfirmationApproval
+import dev.workflow.app.domain.workflow.CounterpartyOnboarding
+import dev.workflow.app.domain.workflow.TradeBooking
 import dev.workflow.core.Workflow
 import dev.workflow.core.http
 import org.junit.jupiter.api.Test
@@ -59,7 +59,7 @@ class PortableCodecTest {
     fun `E15 handlers are references by class name`() {
         val refs = codec.refs(codec.toDoc(TradeBooking.definition))
         assertEquals(setOf("handler"), refs.map { it.kind }.toSet())
-        assertTrue(refs.any { it.key == "dev.workflow.app.samples.BookTrade" && it.path == "/steps/0/handler" }, "$refs")
+        assertTrue(refs.any { it.key == "dev.workflow.app.domain.samples.BookTrade" && it.path == "/steps/0/handler" }, "$refs")
     }
 
     @Test

@@ -1,7 +1,7 @@
 package dev.workflow.app
 
 import dev.workflow.app.domain.NotFoundException
-import dev.workflow.app.runtime.ResetGuard
+import dev.workflow.app.services.ResetGuard
 import org.junit.jupiter.api.Test
 import org.springframework.mock.env.MockEnvironment
 import kotlin.test.assertFailsWith

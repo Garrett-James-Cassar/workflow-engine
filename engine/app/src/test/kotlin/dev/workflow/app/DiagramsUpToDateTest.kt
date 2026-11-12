@@ -1,7 +1,7 @@
 package dev.workflow.app
 
-import dev.workflow.app.config.allWorkflows
-import dev.workflow.app.config.diagramFiles
+import dev.workflow.app.utils.config.allWorkflows
+import dev.workflow.app.utils.config.diagramFiles
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals

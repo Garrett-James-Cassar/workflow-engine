@@ -1,6 +1,6 @@
 package dev.workflow.app
 
-import dev.workflow.app.runtime.TimeoutPoller
+import dev.workflow.app.services.TimeoutPoller
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest

@@ -1,6 +1,6 @@
 package dev.workflow.app
 
-import dev.workflow.app.clients.HttpRbac
+import dev.workflow.app.adapters.clients.HttpRbac
 import dev.workflow.app.domain.RbacUnavailableException
 import org.junit.jupiter.api.Test
 import org.springframework.web.client.RestClient

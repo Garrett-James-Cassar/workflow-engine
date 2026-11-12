@@ -13,20 +13,20 @@ import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses
 import com.tngtech.archunit.library.Architectures.layeredArchitecture
 import com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices
 
-/** Role -> package patterns (ArchUnit syntax, e.g. "dev.workflow.app.api.."). Fill from fleet-layers.json. */
+/** Role -> package patterns (ArchUnit syntax, e.g. "dev.workflow.app.controllers.."). Fill from fleet-layers.json. */
 private val ROLES = mapOf(
-    "Domain" to listOf("dev.workflow.core..", "dev.workflow.app.domain..", "dev.workflow.app.workflow..", "dev.workflow.app.samples..", "dev.workflow.app.telemetry.."),
-    "Ports" to listOf("dev.workflow.app.ports.."),
-    "Services" to listOf("dev.workflow.app.runtime..", "dev.workflow.app.security..", "dev.workflow.app.portable.."),
-    "Controllers" to listOf("dev.workflow.app.api"),
-    "Dtos" to listOf("dev.workflow.app.api.dtos.."),
-    "Mappers" to listOf("dev.workflow.app.mappers.."),
-    "Repositories" to listOf("dev.workflow.app.persistence.."),
-    "Clients" to listOf("dev.workflow.app.clients.."),
-    "Adapters" to listOf("dev.workflow.app.adapters.."),
+    "Domain" to listOf("dev.workflow.core..", "dev.workflow.app.domain", "dev.workflow.app.domain.workflow..", "dev.workflow.app.domain.samples..", "dev.workflow.app.utils.telemetry.."),
+    "Ports" to listOf("dev.workflow.app.domain.ports.."),
+    "Services" to listOf("dev.workflow.app.services", "dev.workflow.app.services.security..", "dev.workflow.app.services.portable.."),
+    "Controllers" to listOf("dev.workflow.app.controllers"),
+    "Dtos" to listOf("dev.workflow.app.controllers.dtos.."),
+    "Mappers" to listOf("dev.workflow.app.controllers.mappers.."),
+    "Repositories" to listOf("dev.workflow.app.adapters.persistence.."),
+    "Clients" to listOf("dev.workflow.app.adapters.clients.."),
+    "Adapters" to listOf("dev.workflow.app.adapters"),
 )
 /** Composition root: the only place implementations are wired to ports (Spring @Configuration / Application). */
-private val COMPOSITION = listOf("dev.workflow.app", "dev.workflow.app.config..")
+private val COMPOSITION = listOf("dev.workflow.app", "dev.workflow.app.utils.config..")
 private const val BASE = "dev.workflow" // fleet-layers.json "base"
 
 private val FRAMEWORKS = arrayOf("org.springframework.web..", "org.springframework.jdbc..", "org.springframework.data..",

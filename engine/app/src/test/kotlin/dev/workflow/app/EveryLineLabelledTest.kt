@@ -1,6 +1,6 @@
 package dev.workflow.app
 
-import dev.workflow.app.runtime.TimeoutPoller
+import dev.workflow.app.services.TimeoutPoller
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.boot.WebApplicationType

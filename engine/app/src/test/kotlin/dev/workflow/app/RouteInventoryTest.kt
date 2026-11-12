@@ -1,10 +1,10 @@
 package dev.workflow.app
 
-import dev.workflow.app.telemetry.Job
-import dev.workflow.app.security.Authenticated
-import dev.workflow.app.security.Permissions
-import dev.workflow.app.security.Public
-import dev.workflow.app.security.Requires
+import dev.workflow.app.utils.telemetry.Job
+import dev.workflow.app.services.security.Authenticated
+import dev.workflow.app.services.security.Permissions
+import dev.workflow.app.services.security.Public
+import dev.workflow.app.services.security.Requires
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.beans.factory.annotation.Qualifier

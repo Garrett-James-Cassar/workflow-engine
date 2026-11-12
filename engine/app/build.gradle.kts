@@ -82,7 +82,7 @@ tasks.register<Test>("postgresTest") {
 
 // arch.2: size and complexity per role (standards/arch/jvm/README.md), two detekt tasks with their own limits.
 // Edge roles: api (controllers, web filters), persistence, clients, mappers, adapters. Core roles: runtime, rbac, security.
-// DTOs (api/dtos) carry no logic and are excluded from both. Enforcing: part of `check`.
+// DTOs (controllers/dtos) carry no logic and are excluded from both. Enforcing: part of `check`.
 val appPackages = "src/main/kotlin/dev/workflow/app"
 fun registerDetekt(name: String, configFile: String, packages: List<String>) = tasks.register<dev.detekt.gradle.Detekt>(name) {
     group = "verification"
@@ -90,13 +90,13 @@ fun registerDetekt(name: String, configFile: String, packages: List<String>) = t
     setSource(files(packages.map { if (it.startsWith("/")) "$rootDir$it" else "$appPackages/$it" }))
     config.setFrom(file("$rootDir/config/detekt/$configFile"))
     buildUponDefaultConfig = false
-    exclude("**/api/dtos/**")
+    exclude("**/controllers/dtos/**")
     reports { html.required = true; checkstyle.required = true }
 }
 // The plugin's one-size `detekt` task is replaced by the two role-scoped tasks below (separate limits per role).
 tasks.named("detekt") { enabled = false }
-registerDetekt("detektEdge", "edge.yml", listOf("api", "persistence", "clients", "mappers", "adapters"))
-registerDetekt("detektCore", "core.yml", listOf("runtime", "security", "portable", "domain", "telemetry", "config/web", "samples", "workflow", "/engine/core/src/main/kotlin"))
+registerDetekt("detektEdge", "edge.yml", listOf("controllers", "adapters"))
+registerDetekt("detektCore", "core.yml", listOf("services", "domain", "utils/telemetry", "utils/config/web", "/engine/core/src/main/kotlin"))
 
 // arch.1 / arch.3 / arch.7 / arch.8: the ArchUnit rules (src/test/.../architecture/ArchitectureTest.kt, role map in
 // fleet-layers.json) are ordinary tests, so `test` and therefore `check` enforce them.
@@ -122,7 +122,7 @@ tasks.register<JavaExec>("diagrams") {
     group = "documentation"
     description = "Writes Mermaid and graph JSON for every workflow to docs/workflows"
     classpath = sourceSets.main.get().runtimeClasspath
-    mainClass = "dev.workflow.app.config.DiagramsKt"
+    mainClass = "dev.workflow.app.utils.config.DiagramsKt"
     workingDir = rootDir
     args("docs/workflows")
 }

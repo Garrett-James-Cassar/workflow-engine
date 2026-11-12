@@ -1,43 +1,43 @@
 {
-  "note": "Role map for ARCHITECTURE-RULES.md (JVM: maps packages). Folders are not renamed; the packages are mapped to roles. telemetry holds the pure telemetry primitives (Job, EndpointContext, JobRunner, UseCaseSpans): cross-cutting, no web, database or HTTP frameworks.",
+  "note": "Role map for ARCHITECTURE-RULES.md (JVM: maps packages). Top-level folders: controllers (with dtos and mappers), adapters (with persistence and clients), domain (with ports, workflow, samples), services (with security and portable), utils (config = composition root, telemetry = pure telemetry primitives).",
   "base": "dev.workflow",
   "roles": {
     "domain": [
       "dev.workflow.core",
       "dev.workflow.app.domain",
-      "dev.workflow.app.workflow",
-      "dev.workflow.app.samples",
-      "dev.workflow.app.telemetry"
+      "dev.workflow.app.domain.workflow",
+      "dev.workflow.app.domain.samples",
+      "dev.workflow.app.utils.telemetry"
     ],
     "ports": [
-      "dev.workflow.app.ports"
+      "dev.workflow.app.domain.ports"
     ],
     "services": [
-      "dev.workflow.app.runtime",
-      "dev.workflow.app.security",
-      "dev.workflow.app.portable"
+      "dev.workflow.app.services",
+      "dev.workflow.app.services.security",
+      "dev.workflow.app.services.portable"
     ],
     "controllers": [
-      "dev.workflow.app.api"
+      "dev.workflow.app.controllers"
     ],
     "dtos": [
-      "dev.workflow.app.api.dtos"
+      "dev.workflow.app.controllers.dtos"
     ],
     "mappers": [
-      "dev.workflow.app.mappers"
+      "dev.workflow.app.controllers.mappers"
     ],
     "repositories": [
-      "dev.workflow.app.persistence"
+      "dev.workflow.app.adapters.persistence"
     ],
     "clients": [
-      "dev.workflow.app.clients"
+      "dev.workflow.app.adapters.clients"
     ],
     "adapters": [
       "dev.workflow.app.adapters"
     ],
     "composition": [
       "dev.workflow.app",
-      "dev.workflow.app.config"
+      "dev.workflow.app.utils.config"
     ]
   },
   "composition_files": [

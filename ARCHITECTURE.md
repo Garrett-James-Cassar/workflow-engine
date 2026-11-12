@@ -49,7 +49,7 @@ Source of truth: `fleet-layers.json`. Boundaries are enforced by ArchUnit (`engi
 
 ## Rules that apply here
 - `engine/core` stays pure Kotlin (no Spring, no I/O) per CLAUDE.md.
-- Size and complexity (arch.2): detekt `dev.detekt` 2.0.0-alpha.6, two tasks wired into `check`. `detektEdge` (limits 3 / 6 lines / depth 1 / 3 params) covers `api`, `persistence`, `clients`, `mappers`, `adapters`. `detektCore` (10 / 20 lines / depth 3 / 4 params, cognitive 15) covers `runtime`, `security`, `domain`, `telemetry`, `samples`, `workflow`, `config/web` and `engine/core`. DTOs are excluded. Configs: `config/detekt/edge.yml`, `core.yml`. No limit was raised and no suppression added.
+- Size and complexity (arch.2): detekt `dev.detekt` 2.0.0-alpha.6, two tasks wired into `check`. `detektEdge` (limits 3 / 6 lines / depth 1 / 3 params) covers `controllers` (with dtos and mappers) and `adapters` (with persistence and clients). `detektCore` (10 / 20 lines / depth 3 / 4 params, cognitive 15) covers `services` (with security and portable), `domain` (with ports, workflow and samples), `utils/telemetry`, `utils/config/web` and `engine/core`. DTOs are excluded. Configs: `config/detekt/edge.yml`, `core.yml`. No limit was raised and no suppression added.
 - Duplication (arch.9): jscpd 4.0.5 (`.jscpd.json`, format kotlin, under 3%), the `duplication` Gradle task in `check`. Currently 0.72%.
 - Files are at most 200 lines.
 - Deviations, stated plainly:

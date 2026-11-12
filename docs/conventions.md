@@ -8,7 +8,7 @@ Details behind the one-line links in CLAUDE.md. The fleet standards (`/Users/gar
 - Responses are validated against the DTO constraints in dev auth mode (500 on a mismatch), logged at error in live.
 
 ## API versioning
-- Every business route is served under `/api/v1` (`api/ApiVersion.kt` mounts it once, for the controllers in `dev.workflow.app.api`). `/health`, `/docs`, `/openapi.json` and the `/demo/*` helpers stay at the root (`/` redirects to `/docs`); OpenAPI lists `servers: [{url: /api/v1}]`.
+- Every business route is served under `/api/v1` (`api/ApiVersion.kt` mounts it once, for the controllers in `dev.workflow.app.controllers`). `/health`, `/docs`, `/openapi.json` and the `/demo/*` helpers stay at the root (`/` redirects to `/docs`); OpenAPI lists `servers: [{url: /api/v1}]`.
 - The old unversioned paths still answer as deprecated aliases (`Deprecation`, `Sunset` 90 days out, `Link: …; rel="successor-version"`), until the fleet callers have moved; then delete `DeprecatedAliasFilter`.
 - The studio's one base setting is `VITE_API_BASE_URL` plus `/api/v1`.
 

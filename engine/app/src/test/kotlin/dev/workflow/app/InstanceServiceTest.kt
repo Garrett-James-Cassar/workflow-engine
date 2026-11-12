@@ -2,12 +2,12 @@ package dev.workflow.app
 
 import dev.workflow.app.adapters.LocalRbac
 import dev.workflow.app.adapters.WorkflowRegistry
-import dev.workflow.app.persistence.Store
-import dev.workflow.app.runtime.ServiceRunner
+import dev.workflow.app.adapters.persistence.Store
+import dev.workflow.app.services.ServiceRunner
 
 import dev.workflow.core.Assignment
-import dev.workflow.app.runtime.InstanceService
-import dev.workflow.app.runtime.TaskService
+import dev.workflow.app.services.InstanceService
+import dev.workflow.app.services.TaskService
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import java.util.UUID

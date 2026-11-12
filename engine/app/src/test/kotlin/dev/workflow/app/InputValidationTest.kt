@@ -1,8 +1,8 @@
 package dev.workflow.app
 
-import dev.workflow.app.api.dtos.DefinitionSummary
-import dev.workflow.app.config.web.ResponseInvalidException
-import dev.workflow.app.config.web.ResponseValidation
+import dev.workflow.app.controllers.dtos.DefinitionSummary
+import dev.workflow.app.utils.config.web.ResponseInvalidException
+import dev.workflow.app.utils.config.web.ResponseValidation
 import jakarta.validation.Constraint
 import jakarta.validation.Valid
 import org.junit.jupiter.api.Test
@@ -35,7 +35,7 @@ class InputValidationTest : ApiTest() {
     private fun schemaGaps(h: HandlerMethod): List<String> = h.methodParameters.filter { p ->
         val a = p.parameterAnnotations
         val bound = a.any { it is RequestBody || it is PathVariable || it is RequestParam } ||
-            (a.none { it.annotationClass.java.name.startsWith("org.springframework.web.bind.annotation") } && p.parameterType.name.startsWith("dev.workflow.app.api.dtos"))
+            (a.none { it.annotationClass.java.name.startsWith("org.springframework.web.bind.annotation") } && p.parameterType.name.startsWith("dev.workflow.app.controllers.dtos"))
         bound && p.parameterType !in typedByClass && !constrained(a)
     }.map { "${h.beanType.simpleName}.${h.method.name}(${it.parameterIndex})" }
 

@@ -1,8 +1,8 @@
 package dev.workflow.app.adapters
 
 import dev.workflow.app.domain.UnknownDefinitionException
-import dev.workflow.app.ports.WorkflowCatalog
-import dev.workflow.app.ports.WorkflowDefinitions
+import dev.workflow.app.domain.ports.WorkflowCatalog
+import dev.workflow.app.domain.ports.WorkflowDefinitions
 import dev.workflow.core.Definition
 import org.springframework.stereotype.Component
 

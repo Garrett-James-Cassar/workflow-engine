@@ -7,7 +7,7 @@ import com.tngtech.archunit.lang.ArchCondition
 import com.tngtech.archunit.lang.ConditionEvents
 import com.tngtech.archunit.lang.SimpleConditionEvent
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes
-import dev.workflow.app.security.Requires
+import dev.workflow.app.services.security.Requires
 import org.junit.jupiter.api.Test
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
@@ -27,7 +27,7 @@ class PortableFitnessTest {
         .map { line -> line.trim('|').split('|').map(String::trim) }
         .map { Row(it[0], it[1], it[2]) }
 
-    private val classes = ClassFileImporter().withImportOption(ImportOption.DoNotIncludeTests()).importPackages("dev.workflow.app.api")
+    private val classes = ClassFileImporter().withImportOption(ImportOption.DoNotIncludeTests()).importPackages("dev.workflow.app.controllers")
 
     private fun paths(c: JavaClass, get: Boolean): List<String> = c.methods.flatMap { m ->
         val method = m.reflect()
