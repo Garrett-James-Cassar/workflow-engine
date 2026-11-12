@@ -83,4 +83,22 @@ class MigrationTest {
             }
         }
     }
+
+    @Test
+    fun `SOC2 audit_log is append-only on PostgreSQL, UPDATE and DELETE and TRUNCATE are rejected and INSERT works`() {
+        val (c, ds) = fresh()
+        c.use {
+            flyway(ds).migrate()
+            ds.connection.use { cn ->
+                cn.createStatement().use {
+                    it.execute("insert into audit_log (at, actor, action, resource, outcome, changes) values (now(), 'e.admin', 'test', 'x', 'ok', '[]')")
+                    for (sql in listOf("update audit_log set actor = 'x'", "delete from audit_log", "truncate table audit_log")) {
+                        val e = kotlin.test.assertFailsWith<java.sql.SQLException>(sql) { it.execute(sql) }
+                        assertTrue("append-only" in e.message.orEmpty(), "${e.message}")
+                    }
+                    assertEquals(1, it.executeQuery("select count(*) from audit_log").use { r -> r.next(); r.getInt(1) })
+                }
+            }
+        }
+    }
 }

@@ -166,4 +166,15 @@ class AuditTest : ApiTest() {
         assertEquals("audit.export", call("GET", "/api/v1/audit?action=audit.export").list.first()["action"])
         for (method in listOf("PUT", "PATCH", "DELETE", "POST")) assertTrue(call(method, "/api/v1/audit", ADMIN, emptyMap<String, String>()).status in setOf(404, 405), method)
     }
+
+    @Test
+    fun `E17 audit_log is append-only, an UPDATE and a DELETE both fail and an INSERT and a read work (soc2 4)`() {
+        audit.record(audit.context("e.admin"), "test.append-only", "x", AuditOutcome.OK)
+        val id = jdbc.sql("select max(id) from audit_log where action = 'test.append-only'").query(Long::class.java).single()
+        val update = assertFailsWith<Exception> { jdbc.sql("update audit_log set actor = 'someone.else' where id = :id").param("id", id).update() }
+        assertTrue("append-only" in generateSequence<Throwable>(update) { it.cause }.joinToString { it.message.orEmpty() }, "$update")
+        val delete = assertFailsWith<Exception> { jdbc.sql("delete from audit_log where id = :id").param("id", id).update() }
+        assertTrue("append-only" in generateSequence<Throwable>(delete) { it.cause }.joinToString { it.message.orEmpty() }, "$delete")
+        assertEquals("e.admin", jdbc.sql("select actor from audit_log where id = :id").param("id", id).query(String::class.java).single())
+    }
 }
