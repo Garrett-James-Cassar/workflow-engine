@@ -11,7 +11,7 @@ Kotlin 25/Spring Boot 4.1 + Gradle; React studio in `apps/web` (pnpm). Routes: `
 
 ## Ports, env, gate tiers
 - Engine **47831** (`PORT`), Postgres **55434** (`DATABASE_URL`, `DB_USER`, `DB_PASSWORD`), studio **5183**, demo build **15183**, rbac 47861 (`RBAC_URL`, optional). Also `AUTH_MODE`, `RATE_LIMIT_{ENABLED,READ_PER_MIN,WRITE_PER_MIN,HEAVY_PER_MIN}`, `MAX_BODY_BYTES`, `MAX_IMPORT_BYTES` (5 MB, import routes), `CORS_ORIGINS` (default: studio 5183/15183), `TLS`, `WORKFLOW_HTTP_ALLOWED_HOSTS`, `TIMEOUT_POLL_INTERVAL`, `OTEL_EXPORTER_OTLP_ENDPOINT`. `make dev` runs it; `make stop` stops it.
-- `make fast` (pre-commit; lint, typecheck, ArchUnit, detekt, H2 tests; no browser) · `make push-gate` (+ mocked smoke) · `make ci` (everything; once at the end of a task).
+- `make fast` (pre-commit; lint, typecheck, ArchUnit, detekt, H2 tests; no browser) · `make push-gate` (+ mocked smoke) · `make ci` (everything; runs in CI).
 - Standards, one line each: [trunk-based, fast feedback](/Users/garrett.cassar/Projects/fleet/standards/FEEDBACK.md) · [arch rules](/Users/garrett.cassar/Projects/fleet/standards/ARCHITECTURE-RULES.md) (map: `fleet-layers.json`, `ARCHITECTURE.md`) · [security](/Users/garrett.cassar/Projects/fleet/standards/SECURITY.md) · [UI style](/Users/garrett.cassar/Projects/fleet/standards/ui/STYLE.md).
 - Deploy, rollback, incidents: [RUNBOOK.md](RUNBOOK.md). Commits: Conventional Commits (`type(scope): subject`, checked by the `commit-msg` hook), summarised in [CHANGELOG.md](CHANGELOG.md) under `[Unreleased]`.
 - How this app applies them (API versioning, input limits, observability, the studio Demo, studio decisions): [docs/conventions.md](docs/conventions.md).
@@ -39,6 +39,7 @@ Kotlin 25/Spring Boot 4.1 + Gradle; React studio in `apps/web` (pnpm). Routes: `
 - Build the code before trusting detekt: it parses but does not compile. Run `./gradlew :engine:app:test` after a refactor.
 - `ApiTest` sets `workflow.rate-limit.enabled=false`; `RateLimitTest` is the one test with the limiter on. A new test needing its own context costs 5–10 s.
 - Cypress next to a busy Gradle times out (10 s): `make ci` runs it after the parallel part. Specs pass alone.
+- **Browser tests:** never run Cypress, `make push-gate` or `make ci` on the Mac unless the user asks. Push and read the CI run (fleet `standards/TESTING.md`, Where tests run).
 - The Gradle daemon has a short PATH: `npx` (jscpd) is found via `sh -c` in `engine/app/build.gradle.kts`.
 - API change: run `make openapi` and commit `openapi.json` (a test fails when it is stale). `make api-breaking` (oasdiff via Docker; in `ci` and `push-gate`, not `fast`) diffs it against `origin/main`. A break needs `/api/v2`; `API_BREAKING_OK=1` passes only together with a CHANGELOG.md entry.
 - Rbac persona file is read leniently; Jackson is strict everywhere else (unknown fields → 400).
