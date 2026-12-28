@@ -44,6 +44,7 @@ class ProductionGuardTest {
         assertRefused("AUTH_MODE", "workflow.auth.mode" to "dev")
         assertRefused("AUTH_MODE", "workflow.auth.mode" to "")
         assertRefused("RBAC_URL", "workflow.rbac.url" to "")
+        assertRefused("RBAC_URL", "workflow.rbac.url" to "http://rbac.example.com")
         for (name in listOf("production", "live", "PROD")) assertRefused("AUTH_MODE", "APP_ENV" to name, "workflow.auth.mode" to "dev")
         for (profile in listOf("prod", "production", "live")) {
             val byProfile = MockEnvironment().apply { setActiveProfiles(profile) }

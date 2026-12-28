@@ -25,7 +25,7 @@ fun productionProblems(environment: Environment): List<String> {
     fun setting(name: String) = environment.getProperty(name).orEmpty().trim()
     return listOfNotNull(
         "AUTH_MODE must be live (dev trusts the X-User header)".takeUnless { setting("workflow.auth.mode").equals("live", ignoreCase = true) },
-        "RBAC_URL must be set (there is no local user or role store)".takeIf { setting("workflow.rbac.url").isEmpty() },
+        "RBAC_URL must be an https URL (there is no local user or role store)".takeUnless { setting("workflow.rbac.url").startsWith("https://", ignoreCase = true) },
         "DATABASE_URL needs sslmode=require, verify-ca or verify-full".takeUnless { encrypted(setting("spring.datasource.url")) },
         "TLS must be true (the engine runs behind an HTTPS proxy)".takeUnless { setting("workflow.tls").equals("true", ignoreCase = true) },
     )

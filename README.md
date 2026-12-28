@@ -92,7 +92,7 @@ This runs:
 | `DATABASE_URL` | `jdbc:postgresql://127.0.0.1:55434/workflow` | JDBC URL |
 | `DB_USER`, `DB_PASSWORD` | `workflow`, `workflow` | database login (dev defaults; set real ones outside dev) |
 | `LOG_LEVEL` | `INFO` | root log level (logs are ECS JSON on stdout) |
-| `APP_VERSION`, `APP_ENV` | `dev`, `dev` | service version and environment on logs and telemetry. `APP_ENV` `prod`, `production` or `live` (or that Spring profile) is production: the engine starts only with `AUTH_MODE=live`, `RBAC_URL`, `TLS=true` and `sslmode=require` (or `verify-ca`, `verify-full`) in `DATABASE_URL` |
+| `APP_VERSION`, `APP_ENV` | `dev`, `dev` | service version and environment on logs and telemetry. `APP_ENV` `prod`, `production` or `live` (or that Spring profile) is production: the engine starts only with `AUTH_MODE=live`, an `https` `RBAC_URL`, `TLS=true` and `sslmode=require` (or `verify-ca`, `verify-full`) in `DATABASE_URL` |
 | `AUTH_MODE` | `dev` | `dev` trusts the `X-User` header; `live` expects a Supabase bearer JWT (`SUPABASE_JWT_SECRET` or `SUPABASE_JWKS_URL`) and needs `RBAC_URL` |
 | `RBAC_URL` | empty | the central rbac service; empty uses the local grants in `application.yaml` |
 | `RATE_LIMIT_ENABLED` | `true` | in-process rate limits per user, else per IP |
