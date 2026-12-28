@@ -20,6 +20,8 @@ export default defineConfig({
     downloadsFolder: '../../test-evidence/web/downloads',
     retries: 0,
     setupNodeEvents(on, config) {
+      // Headless runs keep no per-test snapshots: nobody rewinds them, and they pile up in the browser's memory.
+      if (config.isTextTerminal) config.numTestsKeptInMemory = 0;
       codeCoverage(on, config);
       return config;
     }

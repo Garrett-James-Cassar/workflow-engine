@@ -102,7 +102,11 @@ fast-web:
 fast: ## lint, typecheck, fitness (ArchUnit + detekt size limits), unit + backend e2e on H2; no browser, no Docker
 	@$(MAKE) -j2 fast-be fast-web
 
-push-gate: fast api-breaking ## fast + the API breaking-change check + the mocked Cypress smoke subset (lefthook pre-push)
+push-gate: ## fast + the API breaking-change check + the mocked Cypress smoke subset (lefthook pre-push)
+	@bash scripts/test-lock.sh $(MAKE) push-gate-unlocked
+
+.PHONY: push-gate push-gate-unlocked
+push-gate-unlocked: fast api-breaking
 	$(WEB) cy:smoke
 
 gradle-check:
@@ -133,7 +137,11 @@ lock: ## refresh the Gradle lockfiles osv-scanner reads
 
 # Gradle runs beside the web's non-browser steps; the Cypress steps follow alone, because a browser timing out
 # next to a busy Gradle is flake, not signal.
-ci: security ## everything: security (secrets, dependencies, SAST), then Gradle check || web static steps, then the web browser steps
+ci: ## everything: security (secrets, dependencies, SAST), then Gradle check || web static steps, then the web browser steps
+	@bash scripts/test-lock.sh $(MAKE) ci-unlocked
+
+.PHONY: ci ci-unlocked
+ci-unlocked: security
 	@$(MAKE) -j2 gradle-check web-static
 	@$(MAKE) api-breaking
 	@$(MAKE) web-browser
