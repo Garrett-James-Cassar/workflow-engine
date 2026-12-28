@@ -1,2 +1,3 @@
 org.springframework.boot.EnvironmentPostProcessor=dev.workflow.app.utils.config.OtelEnvironment
 org.springframework.context.ApplicationListener=dev.workflow.app.utils.config.ProcessPhaseListener
+org.springframework.context.ApplicationContextInitializer=dev.workflow.app.utils.config.ProductionGuard

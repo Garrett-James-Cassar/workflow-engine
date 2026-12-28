@@ -92,7 +92,7 @@ This runs:
 | `DATABASE_URL` | `jdbc:postgresql://127.0.0.1:55434/workflow` | JDBC URL |
 | `DB_USER`, `DB_PASSWORD` | `workflow`, `workflow` | database login (dev defaults; set real ones outside dev) |
 | `LOG_LEVEL` | `INFO` | root log level (logs are ECS JSON on stdout) |
-| `APP_VERSION`, `APP_ENV` | `dev`, `dev` | service version and environment on logs and telemetry |
+| `APP_VERSION`, `APP_ENV` | `dev`, `dev` | service version and environment on logs and telemetry. `APP_ENV` `prod`, `production` or `live` (or that Spring profile) is production: the engine starts only with `AUTH_MODE=live`, `RBAC_URL`, `TLS=true` and `sslmode=require` (or `verify-ca`, `verify-full`) in `DATABASE_URL` |
 | `AUTH_MODE` | `dev` | `dev` trusts the `X-User` header; `live` expects a Supabase bearer JWT (`SUPABASE_JWT_SECRET` or `SUPABASE_JWKS_URL`) and needs `RBAC_URL` |
 | `RBAC_URL` | empty | the central rbac service; empty uses the local grants in `application.yaml` |
 | `RATE_LIMIT_ENABLED` | `true` | in-process rate limits per user, else per IP |
@@ -100,11 +100,11 @@ This runs:
 | `MAX_BODY_BYTES` | `1048576` | request body cap (413 above it) |
 | `MAX_IMPORT_BYTES` | `5242880` | the same cap for the import routes |
 | `CORS_ORIGINS` | the studio's 5183 and 15183 origins | comma-separated allow-list; never `*` |
-| `TLS` | `false` | `true` adds HSTS (the app sits behind TLS) |
+| `TLS` | `false` | `true` (behind an HTTPS proxy) adds HSTS and answers 426 to a request without `X-Forwarded-Proto: https`, except `/health` and `/ready` |
 | `WORKFLOW_HTTP_ALLOWED_HOSTS` | `localhost,127.0.0.1` | hosts a workflow's `http { }` step may call |
 | `TIMEOUT_POLL_INTERVAL` | `5s` | how often due timeouts are fired |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | unset | send traces, metrics and logs to an OTLP collector |
-| `ALLOW_RESET` | `false` (`make dev` sets `true`) | allows `POST /demo/reset` and `make reseed`; the app refuses to start with it `true` under the `prod` profile or `APP_ENV=prod` |
+| `ALLOW_RESET` | `false` (`make dev` sets `true`) | allows `POST /demo/reset` and `make reseed`; the app refuses to start with it `true` in production |
 | `NO_BROWSER` | unset | `NO_BROWSER=1 make dev` skips opening the browser |
 
 Data: `make backup` / `make restore FILE=…` / `make restore-drill` (see [RUNBOOK.md](RUNBOOK.md)); `make seed` starts the Object Mother's sample runs in a running engine (does nothing when runs exist), `make reseed` wipes them first.

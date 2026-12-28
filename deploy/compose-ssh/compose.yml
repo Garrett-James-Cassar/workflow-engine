@@ -4,6 +4,10 @@ services:
     image: ${REGISTRY:+$REGISTRY/}workflow-engine-api:${TAG:?set TAG}
     restart: unless-stopped
     env_file: ${ENV_FILE:-.env.prod}
+    # Named by the deploy, not by the host file: ENV=prod always gets the production start-up checks (soc2.5, soc2.6).
+    environment:
+      APP_ENV: ${ENV_NAME:?set ENV_NAME}
+      APP_VERSION: ${TAG}
     ports:
       - "${DEPLOY_PORT:-47831}:47831"
     labels:

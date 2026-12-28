@@ -11,6 +11,7 @@ object ProblemType {
     const val RATE_LIMITED = "https://fleet.local/problems/rate-limited"
     const val TOO_LARGE = "https://fleet.local/problems/payload-too-large"
     const val UNSUPPORTED_MEDIA = "https://fleet.local/problems/unsupported-media-type"
+    const val TLS_REQUIRED = "https://fleet.local/problems/tls-required"
     const val RESPONSE_INVALID = "https://fleet.local/problems/response-invalid"
 }
 

@@ -3,12 +3,11 @@ package dev.workflow.app.services
 import dev.workflow.app.domain.NotFoundException
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.core.env.Environment
-import org.springframework.core.env.Profiles
 import org.springframework.stereotype.Component
 
 /**
  * dm.6: destructive operations (the demo reset and anything that wipes runs) run only when `ALLOW_RESET=true`, which
- * defaults to false. The app refuses to start with the flag set in production (`prod` profile, or `APP_ENV` prod/production).
+ * defaults to false. The app refuses to start with the flag set in production ([isProduction]).
  */
 @Component
 class ResetGuard(
@@ -25,8 +24,4 @@ class ResetGuard(
     fun check() {
         if (!allowReset) throw NotFoundException("resets are disabled: set ALLOW_RESET=true (never in production)")
     }
-
-    private fun isProduction(environment: Environment): Boolean =
-        environment.acceptsProfiles(Profiles.of("prod", "production")) ||
-            environment.getProperty("APP_ENV") in setOf("prod", "production")
 }

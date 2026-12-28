@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- SOC 2 (soc2.5, soc2.6): in production the engine refuses to start with `AUTH_MODE=dev`, without `RBAC_URL`, with a `DATABASE_URL` that does not demand TLS, or without `TLS=true`. With `TLS=true` a request that did not arrive over HTTPS answers 426 (probes excepted). `APP_ENV=live` now counts as production. Both deploy targets pass `APP_ENV`. RUNBOOK.md states encryption at rest is inherited from the host.
 - Studio: the acting person's rights come from `/me`; the sidebar, buttons and exports show only what they may do, a refused screen says why, and one Cypress spec per persona checks the who-sees-what table in UI-SPEC.md. The studio Demo has ten chapters, including Audit.
 - Requester gains `tasks.read` and workflow support gains `workflows.read` in the persona file, so the studio can show a requester their task and offer support a restart step.
 - Nightly NFR tier (nf.1, nf.2): `make seed-bulk` (100 000 runs, 1 000 000 history rows, idempotent), `perf/scenarios.json`, `make nfr-load`, `nfr-startup`, `nfr-memory`, `restore-drill` and `make nfr` (writes the dashboard's `workflow-engine.nfr.json`), and the `nfr-nightly` workflow. `GET /api/v1/tasks` takes an optional `limit` (default 200, max 500). Migration V4 indexes open tasks.

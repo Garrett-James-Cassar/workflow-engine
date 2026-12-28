@@ -34,6 +34,12 @@ Steps and checks behind it:
 
 `make evidence` writes `reports/evidence/<UTC date>-<short sha>/`: `ci-summary.json`, `security/` (the scanner output), `workflow-engine.nfr.json` and `restore.json` when `make nfr` / `make restore-drill` have run, the prod release records, and `MANIFEST.sha256` over all of it. CI runs it after `make ci` and uploads the folder as an artifact kept 400 days; on another provider, set `EVIDENCE_DIR` to a store with at least 400 days of retention. The folder is gitignored (`reports/`): evidence is never committed.
 
+### Security controls (soc2.5, soc2.6)
+
+- **Production** is `APP_ENV` `prod`, `production` or `live` (any case), or the Spring profile of that name. Both deploy targets set `APP_ENV` from `ENV`. The engine refuses to start there, before it touches the database, unless all of these hold: `AUTH_MODE=live` (`X-User` is never read), `RBAC_URL` is set (no local user or role store), `DATABASE_URL` has `sslmode=require`, `verify-ca` or `verify-full`, and `TLS=true`. `ALLOW_RESET=true` is refused too. The log line `refusing to start in production: ...` names every setting to fix. Staging is not production: these checks do not apply there. Test: `ProductionGuardTest`, which also starts the real process and checks that it exits.
+- **TLS in transit.** An HTTPS proxy sits in front of the engine and must send `X-Forwarded-Proto: https`. With `TLS=true` any other request answers 426, except `/health` and `/ready`; a proxy that omits the header gets 426 on everything else. `sslmode=require` encrypts the database connection but does not check the server's certificate: prefer `verify-full` where the host gives you its CA.
+- **Encryption at rest** is inherited from the host (managed Postgres or disk encryption, covered by the host's own SOC 2 report: carve-out). The engine does not encrypt storage itself.
+
 ## Rollback
 
 1. Pick the previous tag: `docker images workflow-engine-api` (local) or `git log --oneline`.

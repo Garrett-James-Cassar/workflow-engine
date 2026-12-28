@@ -1,6 +1,7 @@
 #!/bin/sh
 # deploy/local/deploy.sh <env> <tag>: run the engine image on this machine (Docker), then poll /ready for 60 s.
 # On failure it redeploys the previous tag and exits 1. ROLLBACK=1 skips that (used by `make rollback`).
+# AUTH_MODE, RBAC_URL, SUPABASE_JWT_SECRET, TLS and CORS_ORIGINS are passed on when set; ENV=prod does not start without them.
 # The database is the compose Postgres on host port 55434 (ports.json workflow-engine-postgres): `make up` first.
 set -eu
 ENV_NAME="${1:?usage: deploy.sh <env> <tag>}"
@@ -27,6 +28,7 @@ docker run -d --name "$NAME" --restart unless-stopped \
   -e "DATABASE_URL=${DATABASE_URL:-jdbc:postgresql://host.docker.internal:$DB_PORT/workflow}" \
   -e "DB_USER=${DB_USER:-workflow}" -e "DB_PASSWORD=${DB_PASSWORD:-workflow}" \
   -e "APP_ENV=$ENV_NAME" -e "APP_VERSION=$TAG" \
+  -e AUTH_MODE -e RBAC_URL -e SUPABASE_JWT_SECRET -e TLS -e CORS_ORIGINS \
   "$IMAGE:$TAG" >/dev/null
 
 i=0
