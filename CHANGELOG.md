@@ -24,5 +24,6 @@ All notable changes to this project are documented here. The format follows [Kee
 - Data management: `make backup`, `make restore` and `make restore-drill` (a tested restore), `make seed` and `make reseed` (Object Mother data through the API), `MigrationTest`, and the `ALLOW_RESET` guard (default false; startup fails with it true in production). RPO 24 h and RTO 1 h (fleet NFR.md).
 
 ### Changed
+- Dependencies with high or critical advisories are upgraded: React Router 7, Vite 6, Vitest 3, DOMPurify 3.5, cross-spawn 7.1 and Tomcat 11.0.29. Accepted findings that no longer apply are removed.
 - The no-build console is retired (`static/` pages, `engine/console-e2e`, `make console-build`, `GET /demo/status`): the studio is the only UI and `/` redirects to `/docs`. The Mermaid file under `static/vendor/` stays for the HTML diagram export.
 - The studio's contract and mocks use the engine's real export envelope (`{kind, version, key, ...}`, exports are arrays).

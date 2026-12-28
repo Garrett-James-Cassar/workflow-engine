@@ -26,13 +26,3 @@
   id: GHSA-w5hq-g745-h8pq
   reason: "uuid 8/9 (dev tooling transitive: cypress and test runners): the flaw needs the caller to pass a buffer to v3/v5/v6; nothing in this repo does, and it is not in the shipped bundle"
   expires: 2027-02-10
-
-- scanner: osv
-  id: GHSA-587h-7wmj-h5pm
-  reason: "vite 5.4 dev server (launch-editor path check on Windows): the dev server runs only on localhost on macOS and Linux; production is a static build. Upgrade with the vite 6 move"
-  expires: 2027-02-10
-
-- scanner: osv
-  id: GHSA-5xrq-8626-4rwp
-  reason: "vitest 2.1 UI server: the Vitest UI is never started (we run `vitest run`), dev and CI only. Upgrade with the vite 6 move"
-  expires: 2027-02-10
